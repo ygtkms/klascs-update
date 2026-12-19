@@ -26,6 +26,17 @@ A manifest entry looks like this. `filename` is relative to `files/` and uses fo
 }
 ```
 
+## Making a release
+
+Copy the new files into `files/`, then rebuild the manifest with the next version number:
+
+```sh
+python tools/make_manifest.py 1.0.16
+python tools/verify_manifest.py
+```
+
+`make_manifest.py` lists every file under `files/` with its size and MD5, keeps the current `hostname` and writes the version into both `manifest.json` and `version.txt`. To fix a stale entry without bumping the version, use `python tools/make_manifest.py --same-version`.
+
 ## Checking a release
 
 A stale hash makes every player download the same file on each start. A missing file breaks the install. Run the check before pushing a new version:
