@@ -53,4 +53,4 @@ It fails if:
 - two entries differ only by letter case, which is the same file on Windows
 - `version.txt` and the manifest disagree, or `hostname` isn't an https URL ending in `/`
 
-GitHub Actions runs the same check and its unit tests on every push and pull request. It needs only the Python standard library.
+GitHub Actions runs the same check and its unit tests on every push and pull request. It also runs `make_manifest.py --same-version` and fails if that would change `manifest.json`, so a hand edit that breaks the sort order or the layout is caught before players download it. It needs only the Python standard library.

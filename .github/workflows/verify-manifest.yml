@@ -22,3 +22,8 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Check manifest.json against files/
         run: python tools/verify_manifest.py .
+      - name: Manifest is what make_manifest.py writes
+        run: |
+          python tools/make_manifest.py --same-version
+          git diff --exit-code -- manifest.json version.txt \
+            || { echo "::error::manifest.json differs from tools/make_manifest.py output. Run: python tools/make_manifest.py --same-version"; exit 1; }
